@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">My Vacation List</string>
+    <string name="greeting_title">My Vacay List!</string>
+    <string name="app_description">Welcome Aspiring Traveler,
+    to your very own, Personal Vacation List!</string>
+    <string name="vacation_list_button_label">See Your List!</string>
+    <string name="vacation_name_placeholder">Vacay 1</string>
+    <string name="title_label">Title:</string>
+    <string name="lodging_label">Lodging:</string>
+    <string name="start_date_label">Start Date:</string>
+    <string name="end_date_label">End Date:</string>
+    <string name="description_label">Description:</string>
+    <string name="share_button_label">Share?</string>
+    <string name="excursion_button_label">See Your Excursions!</string>
+    <string name="excursion_name_placeholder">Excur 1</string>
+    <string name="edit_option_label">Edit</string>
+    <string name="share_option_label">Share</string>
+    <string name="vacation_toast">Vacay Added!</string>
+    <string name="excursion_toast">Excur RSVPed!</string>
+    <string name="lodging_placeholder">Unknown hotel</string>
+    <string name="start_date_placeholder">5–1–2026</string>
+    <string name="end_date_placeholder">5–31–2026</string>
+    <string name="description_placeholder">Get ready for the thrill ride of your
+    lives!</string>
+    <string name="edit_button_text">Editing done!</string>
+    <string name="add_vacation">Add Vacations?</string>
+    <string name="add_excursion">Add Excursions?</string>
+    <string name="tbd">This feature will be functional in future releases. Please wait until
+    then.</string>
+    <string name="share_icon">Share</string>
+    <string name="edit_icon">Edit</string>
+    <string name="done_edit_vacation">Done Editing Vacation!</string>
+    <string name="edit_vacation">Edit Vacation</string>
+    <string name="date_input_hint">mm-dd-yyyy</string>
+    <string name="channel_name">Vacation dates</string>
+    <string name="channel_description">Displays the Duration of the
+    Vacation</string>
+    <string name="channel_name_begin">Vacation time!</string>
+    <string name="channel_description_completed">Displays when it
+    is time to go on vacation</string>
+    <string name="vacation_alert_switch_label">Set Vacation Alert?</string>
+    <string name="done_edit_excursion">Done editing excursion!</string>
+    <string name="add_example_vacations">Add Example Vacations</string>
+    <string name="share_vacation">Share Vacation?</string>
+    <string name="save_vacation">Save Vacation?</string>
+    <string name="delete_vacation">Delete Vacation?</string>
+    <string name="share_excursion">Share Excursion?</string>
+    <string name="save_excursion">Save Excursion?</string>
+    <string name="delete_excursion">Delete Excursion?</string>
+
+</resources>
