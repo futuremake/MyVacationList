@@ -26,5 +26,32 @@
    vacations and excursions in the menu bar. Testing proved
    that the database is active and functional in the 
    "App Inspection" bar. 
+
+### Commit 2:
+
+   A bug with the "VacationDetails" activity caused the
+   floating action button to go to "VacationList"
+   instead of "ExcursionDetails". That problem was
+   resolved.
+
+   The layouts "excursion_list_item" and "vacation_list_item"
+   were both created to show the excursion and vacation items
+   for their respective lists. The adapter "VacationAdapter" 
+   was also made to show vacations in the "VacationList" 
+   Activity. Tests show that it works, even in a basic form.
+
+1. March 14th, 2026 Saturday at 4:30pm:
+
+   The "VacationDatabaseBuilder" class was updated to "Version 2"
+   to start fresh with a new set of data. Two new adapters:
+   "ExcursionAdapter" and "VacationAdapter" were made to enable
+   adding and updating vacations. The Activities "VacationList"
+   and "VacationDetails" were made to reflect the updates in the
+   database to adding and updating vacations. On the 
+   "VacationDetails" activity, the details for each selected
+   vacation were shown, and its associated excursions too.
+   the id for the recycler view in "activity_vacation_details"
+   was changed to a more meaningful name: "excursionRecyclerView".
+
    
    

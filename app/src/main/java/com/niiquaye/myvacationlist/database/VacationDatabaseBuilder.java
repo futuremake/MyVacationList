@@ -11,7 +11,7 @@ import com.niiquaye.myvacationlist.dao.VacationDAO;
 import com.niiquaye.myvacationlist.entities.Excursion;
 import com.niiquaye.myvacationlist.entities.Vacation;
 
-@Database(entities = {Vacation.class, Excursion.class}, version = 1, exportSchema = false)
+@Database(entities = {Vacation.class, Excursion.class}, version = 2, exportSchema = false)
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
 
     public abstract VacationDAO vacationDAO();
