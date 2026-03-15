@@ -53,5 +53,30 @@
    the id for the recycler view in "activity_vacation_details"
    was changed to a more meaningful name: "excursionRecyclerView".
 
+### Commit 3:
+
+1. March 15th, 2026 Sunday at 6:00pm:
+   The Phone simulation Pixel 2 is keeps freezing, which made
+   testing difficult, but not impossible. The app can now
+   show lists of excursions associated with each vacation, and 
+   the details for each excursion. However, but it cannot add 
+   new excursions, or update existing ones. More work needs 
+   to be done.
+   
+   the app/simulator Pixel 2 seems to be having trouble connecting to
+   the database, which could explain its problems with updating,
+   adding, and showing excursions. The simulator "Nexus 7" will
+   be used for testing also.
+   
+   The problem was found, the "vacationID" and "excursionID" 
+   information was not going through the activities well,
+   because they were misnamed in the intents. That problem
+   was solved, and adding/updating excursions works well again.
+
+   New vacations could not add or update excursions. By fixing
+   a bug in the adding/updating logic, the problem was solved.
+   The "app theme" and "app night theme" were both added to
+   git.
+   
    
    

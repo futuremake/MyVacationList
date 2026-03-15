@@ -7,4 +7,84 @@
     android:layout_height="match_parent"
     tools:context=".UI.ExcursionDetails">
 
+    <ScrollView
+        android:id="@+id/excursionInfo"
+        android:layout_width="409dp"
+        android:layout_height="350dp"
+        android:background="@color/class_light_green"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        tools:layout_editor_absoluteX="1dp"
+        tools:layout_editor_absoluteY="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:text="@string/title_label"
+                    android:textSize="30sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp" />
+
+                <EditText
+                    android:id="@+id/excursionTitle"
+                    android:hint="@string/excursion_name_placeholder"
+                    android:textSize="25sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:paddingLeft="10dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:text="@string/start_date_label"
+                    android:textSize="30sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp" />
+
+                <EditText
+                    android:id="@+id/excursionStartDate"
+                    android:hint="@string/start_date_placeholder"
+                    android:textSize="25sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:paddingLeft="10dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:text="@string/description_label"
+                    android:textSize="30sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp" />
+
+                <EditText
+                    android:id="@+id/excursionDescription"
+                    android:hint="@string/description_placeholder"
+                    android:textSize="25sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="130dp"
+                    android:paddingLeft="10dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
