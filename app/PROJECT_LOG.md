@@ -77,6 +77,35 @@
    a bug in the adding/updating logic, the problem was solved.
    The "app theme" and "app night theme" were both added to
    git.
+
+### Commit 4:
+
+1. March 16th, 2026 Monday at 3:00pm:
+   
+   A "DatePicker" has been used to help select dates for Excursions
+   in a correct format in "ExcursionDetails."
+
+   Deleting Vacations has been enabled on the app, by updating
+   the "VacationDetails" Activity. Validation was added to 
+   ensure that vacations with excursions cannot be deleted.
+   
+   Creating Excursion Notes to share was also added to the app
+   by updating the "ExcursionDetails" Activity. Recommended methods
+   for sending Excursion Notes include email, gmail, and messages.
+
+   Creating Excursion Notifications was also added to the app
+   by updating "ExcursionDetails" Activity. The notification feature
+   was added to the "Excursion Details Menu bar". A broadcast receiver
+   class called "MyReceiver" was created to enable Excursion
+   Notifications. An int variable "numAlert" was added to 
+   "Main Activity" to help the app keep track of the number of
+   Notifications that were triggered.
+   
+   A "Spinner" object was add to the "ExcursionDetails" activity to enable
+   users to chose which Vacation the Excursion is associated 
+   with. The "Vacation" entity was changed to enable vacation
+   names to be seen on the spinner instead of hash codes.
+   
    
    
    

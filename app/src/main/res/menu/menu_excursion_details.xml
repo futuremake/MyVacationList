@@ -14,5 +14,9 @@
         android:id="@+id/deleteExcur"
         android:icon="@drawable/outline_delete_24"
         app:showAsAction="ifRoom" />
+    <item android:title="@string/notify_excursion"
+        android:id="@+id/notifyExcur"
+        android:icon="@drawable/outline_circle_notifications_24"
+        app:showAsAction="ifRoom" />
 
 </menu>

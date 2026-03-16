@@ -37,6 +37,9 @@ public class VacationDetails extends AppCompatActivity {
     EditText editDescription;
 
     Repository repository;
+
+    Vacation currentVacation;
+    int numExcursions;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -144,9 +147,30 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.deleteVacay) {
-            Toast.makeText(VacationDetails.this, "Deleting will be enabled in the " +
-                            "future.",
-                    Toast.LENGTH_SHORT).show();
+//            Toast.makeText(VacationDetails.this, "Deleting will be enabled in the " +
+//                            "future.",
+//                    Toast.LENGTH_SHORT).show();
+
+            for (Vacation vacay : repository.getmAllVacations()) {
+                if (vacay.getVacationID() == vacationID) currentVacation = vacay;
+            }
+
+            numExcursions = 0;
+            for (Excursion excur : repository.getmAllExcursions()) {
+                if (excur.getVacationID() == vacationID) numExcursions++;
+            }
+
+            if (numExcursions == 0) {
+                repository.delete(currentVacation);
+                Toast.makeText(VacationDetails.this, "Just removed " +
+                        currentVacation.getVacationTitle() + ".", Toast.LENGTH_LONG).show();
+                VacationDetails.this.finish();
+            }
+            else {
+                Toast.makeText(VacationDetails.this, "Sorry, can't delete a " +
+                        "vacation with excursions.", Toast.LENGTH_LONG).show();
+            }
+
             return true;
         }
 

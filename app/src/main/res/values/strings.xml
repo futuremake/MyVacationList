@@ -47,5 +47,8 @@
     <string name="share_excursion">Share Excursion?</string>
     <string name="save_excursion">Save Excursion?</string>
     <string name="delete_excursion">Delete Excursion?</string>
+    <string name="note_label">Note:</string>
+    <string name="note_placeholder">Write interesting things about your excursion here!</string>
+    <string name="notify_excursion">Notify Excursion?</string>
 
 </resources>

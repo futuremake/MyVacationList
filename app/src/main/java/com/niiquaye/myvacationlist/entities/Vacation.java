@@ -75,4 +75,8 @@ public class Vacation {
         this.vacationDescription = vacationDescription;
     }
 
+    public String toString(){
+        return vacationTitle;
+    }
+
 }
