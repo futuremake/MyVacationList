@@ -76,7 +76,7 @@
                     android:layout_height="50dp"
                     android:paddingLeft="10dp" />
 
-                <EditText
+                <TextView
                     android:id="@+id/vacationStartDate"
                     android:hint="@string/start_date_placeholder"
                     android:textSize="25sp"
@@ -97,7 +97,7 @@
                     android:layout_height="50dp"
                     android:paddingLeft="10dp" />
 
-                <EditText
+                <TextView
                     android:id="@+id/vacationEndDate"
                     android:hint="@string/end_date_placeholder"
                     android:textSize="25sp"

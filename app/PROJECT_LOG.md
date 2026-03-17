@@ -106,6 +106,28 @@
    with. The "Vacation" entity was changed to enable vacation
    names to be seen on the spinner instead of hash codes.
    
+### Commit 5:
+
+   In the "VacationDetails" activity, the "StartDate" and
+   "EndDate" fields were turned into "TextViews" that could
+   be changed with "DatePicker" widgets.
+
+   In the "VacationDetails" activity, validation was added
+   to ensure the Vacation start date does not come after the
+   vacation end date.
+
+   In the "VacationDetails" Activity, the "Share Vacation"
+   functionality was added to the menu bar "menu_vacation_details"
+   to enable sharing vacation details through "Messages",
+   "Gmail", "Bluetooth", and "Drive".
+
+   In the "ExcursionDetails" Activity, the "Delete Excursion"
+   functionality was added to the menu bar "menu_excursion_details"
+   to enable deleting excursions.
+
+   In the "ExcursionDetails" Activity, the "Save Excursion"
+   functionality was updated to include validation that the 
+   Excursion start date is within its vacation time.
    
    
    

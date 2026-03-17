@@ -14,6 +14,7 @@ import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -51,6 +52,11 @@ public class ExcursionDetails extends AppCompatActivity {
 
     DatePickerDialog.OnDateSetListener calDate;
     final Calendar myCalendarStart = Calendar.getInstance();
+    Excursion currentExcursion;
+    Calendar myCalendarVacationStart = Calendar.getInstance();
+    Calendar myCalendarVacationEnd = Calendar.getInstance();
+    String vacationStartDate;
+    String vacationEndDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,6 +73,8 @@ public class ExcursionDetails extends AppCompatActivity {
         title = getIntent().getStringExtra("title");
         startDate = getIntent().getStringExtra("startDate");
         description = getIntent().getStringExtra("description");
+        vacationStartDate = getIntent().getStringExtra("vacationStartDate");
+        vacationEndDate = getIntent().getStringExtra("vacationEndDate");
 
         excursionTitle.setText(title);
         excursionStartDate.setText(startDate);
@@ -149,6 +157,27 @@ public class ExcursionDetails extends AppCompatActivity {
         if (item.getItemId() == R.id.saveExcur) {
 
             Excursion excursion;
+
+            String myFormat = "mm-dd-yyyy";
+            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+            String info = excursionStartDate.getText().toString();
+
+            try {
+                myCalendarVacationStart.setTime(sdf.parse(vacationStartDate));
+                myCalendarVacationEnd.setTime(sdf.parse(vacationEndDate));
+                myCalendarStart.setTime(sdf.parse(info));
+            } catch (ParseException e) {
+                throw new RuntimeException(e);
+            }
+
+            if (myCalendarStart.before(myCalendarVacationStart) ||
+                    myCalendarStart.after(myCalendarVacationEnd)) {
+                Toast.makeText(ExcursionDetails.this, "You're not even on vacation " +
+                        "at this time! Choose a better date!", Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+
             if (excursionID == -1){
                 if (repository.getmAllExcursions().size() == 0) excursionID = 1;
                 else excursionID = repository.getmAllExcursions()
@@ -178,7 +207,25 @@ public class ExcursionDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.deleteExcur) {
-            // TODO: Enable deleting of excursions
+            currentExcursion = null;
+            for (Excursion excur : repository.getmAllExcursions()){
+                if (excur.getExcursionID() == excursionID) currentExcursion = excur;
+            }
+
+            if (currentExcursion != null) {
+                repository.delete(currentExcursion);
+                Toast.makeText(ExcursionDetails.this,
+                        currentExcursion.getExcursionTitle() + " Deleted!", Toast.LENGTH_LONG)
+                        .show();
+                this.finish();
+            }
+            else {
+                Toast.makeText(ExcursionDetails.this,
+                        "Sorry, can't delete an excursion that doesn't exist.",
+                        Toast.LENGTH_LONG).show();
+            }
+
+            return true;
         }
 
         if (item.getItemId() == android.R.id.home) {
