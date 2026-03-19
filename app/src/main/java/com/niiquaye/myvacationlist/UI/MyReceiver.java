@@ -20,8 +20,6 @@ public class MyReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        // TODO: This method is called when the BroadcastReceiver is receiving
-        // an Intent broadcast.
         Toast.makeText(context, intent.getStringExtra("key"), Toast.LENGTH_LONG).show();
         createNotificationChannel(context, channel_id);
         Notification n = new NotificationCompat.Builder(context, channel_id)
@@ -38,7 +36,6 @@ public class MyReceiver extends BroadcastReceiver {
         String description = "myChannelDescription";
         int importance = NotificationManager.IMPORTANCE_DEFAULT;
 
-        // TODO: Create support for notifications in devices with API < 26
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
             NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importance);
             channel.setDescription(description);

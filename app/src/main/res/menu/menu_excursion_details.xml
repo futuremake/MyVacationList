@@ -2,10 +2,6 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item android:title="@string/share_excursion"
-        android:id="@+id/shareExcur"
-        android:icon="@drawable/outline_arrow_shape_up_stack_2_24"
-        app:showAsAction="ifRoom" />
     <item android:title="@string/save_excursion"
         android:id="@+id/saveExcur"
         android:icon="@drawable/outline_edit_square_24"

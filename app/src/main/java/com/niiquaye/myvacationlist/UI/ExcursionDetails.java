@@ -9,18 +9,12 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.DatePicker;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.niiquaye.myvacationlist.R;
 import com.niiquaye.myvacationlist.database.Repository;
@@ -29,9 +23,9 @@ import com.niiquaye.myvacationlist.entities.Vacation;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 public class ExcursionDetails extends AppCompatActivity {
@@ -45,8 +39,6 @@ public class ExcursionDetails extends AppCompatActivity {
     EditText excursionTitle;
     TextView excursionStartDate;
     EditText excursionDescription;
-
-    EditText editNote;
 
     Repository repository;
 
@@ -63,26 +55,23 @@ public class ExcursionDetails extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_excursion_details);
 
+        repository = new Repository(getApplication());
+
         excursionTitle = findViewById(R.id.excursionTitle);
         excursionStartDate = findViewById(R.id.excursionStartDate);
         excursionDescription = findViewById(R.id.excursionDescription);
-        editNote = findViewById(R.id.excursionNote);
 
         excursionID = getIntent().getIntExtra("excursionID", -1);
         vacationID = getIntent().getIntExtra("vacationID", -1);
         title = getIntent().getStringExtra("title");
         startDate = getIntent().getStringExtra("startDate");
         description = getIntent().getStringExtra("description");
-        vacationStartDate = getIntent().getStringExtra("vacationStartDate");
-        vacationEndDate = getIntent().getStringExtra("vacationEndDate");
-
+        getVacationDates(vacationID);
         excursionTitle.setText(title);
         excursionStartDate.setText(startDate);
         excursionDescription.setText(description);
 
-        repository = new Repository(getApplication());
-
-        String myFormat = "mm-dd-yyyy"; // The date format
+        String myFormat = "MM-dd-yyyy"; // The date format
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
 
         excursionStartDate.setOnClickListener(new View.OnClickListener() {
@@ -114,20 +103,10 @@ public class ExcursionDetails extends AppCompatActivity {
                 updateLabelStart();
             }
         };
-
-        Spinner vacaySpinner = findViewById(R.id.vacationSpinner);
-        ArrayList<Vacation> vacationArrayList = new ArrayList<>();
-
-        vacationArrayList.addAll(repository.getmAllVacations());
-
-        ArrayAdapter<Vacation> vacationArrayAdapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, vacationArrayList);
-        vacaySpinner.setAdapter(vacationArrayAdapter);
-
     }
 
     private void updateLabelStart() {
-        String myFormat = "mm-dd-yyyy"; // The date format
+        String myFormat = "MM-dd-yyyy"; // The date format
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
 
         excursionStartDate.setText(sdf.format(myCalendarStart.getTime()));
@@ -142,31 +121,26 @@ public class ExcursionDetails extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
 
-        if (item.getItemId() == R.id.shareExcur) {
-            Intent sentIntent = new Intent();
-            sentIntent.setAction(Intent.ACTION_SEND);
-            sentIntent.putExtra(Intent.EXTRA_TEXT, editNote.getText().toString() +
-                    "EXTRA_TEXT");
-            sentIntent.putExtra(Intent.EXTRA_TITLE, editNote.getText().toString() +
-                    "EXTRA_TITLE");
-            sentIntent.setType("text/plain");
-            Intent shareIntent = Intent.createChooser(sentIntent, null);
-            startActivity(shareIntent);
-        }
-
         if (item.getItemId() == R.id.saveExcur) {
 
             Excursion excursion;
 
-            String myFormat = "mm-dd-yyyy";
+            String myFormat = "MM-dd-yyyy";
             SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
             String info = excursionStartDate.getText().toString();
+
+//            if (vacationStartDate == null) vacationStartDate = "03-01-2026";
+//
+//            if (vacationEndDate == null) vacationEndDate = "03-31-2026";
+//            if (info == null) info = "03-16-2026";
 
             try {
                 myCalendarVacationStart.setTime(sdf.parse(vacationStartDate));
                 myCalendarVacationEnd.setTime(sdf.parse(vacationEndDate));
                 myCalendarStart.setTime(sdf.parse(info));
             } catch (ParseException e) {
+                Toast.makeText(ExcursionDetails.this, "Sorry, the app is tired now. " +
+                        "Please wait while it takes a break.", Toast.LENGTH_LONG).show();
                 throw new RuntimeException(e);
             }
 
@@ -177,7 +151,6 @@ public class ExcursionDetails extends AppCompatActivity {
                 return true;
             }
 
-
             if (excursionID == -1){
                 if (repository.getmAllExcursions().size() == 0) excursionID = 1;
                 else excursionID = repository.getmAllExcursions()
@@ -186,10 +159,6 @@ public class ExcursionDetails extends AppCompatActivity {
                         excursionStartDate.getText().toString(),
                         excursionDescription.getText().toString(), vacationID);
                 repository.insert(excursion);
-//                Intent intent = new Intent(ExcursionDetails.this,
-//                        VacationDetails.class);
-//                intent.putExtra("vacayID", vacationID);
-//                startActivity(intent);
                 this.finish();
             }
             else {
@@ -197,10 +166,6 @@ public class ExcursionDetails extends AppCompatActivity {
                         excursionStartDate.getText().toString(),
                         excursionDescription.getText().toString(), vacationID);
                 repository.update(excursion);
-//                Intent intent = new Intent(ExcursionDetails.this,
-//                        VacationDetails.class);
-//                intent.putExtra("vacayID", vacationID);
-//                startActivity(intent);
                 this.finish();
             }
             return true;
@@ -234,10 +199,11 @@ public class ExcursionDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.notifyExcur){
+            // TODO: Make sure excursion notification shows the Excursion title.
             String dateFromScreen = excursionStartDate.getText().toString();
-            String myFormat = "mm-dd-yyyy"; // The format for the excursion date
+            String myFormat = "MM-dd-yyyy"; // The format for the excursion date
             SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
-            Date myDate = null;
+            Date myDate;
             try {
                 myDate = sdf.parse(dateFromScreen);
             } catch (ParseException e) {
@@ -245,8 +211,10 @@ public class ExcursionDetails extends AppCompatActivity {
             }
 
             long trigger = myDate.getTime();
+            System.out.println("Get Excursion title test 5: " + excursionTitle.getText().toString());
             Intent intent = new Intent(ExcursionDetails.this, MyReceiver.class);
-            intent.putExtra("key", "Show me the message!");
+            intent.putExtra("key", excursionTitle.getText().toString() + ": Don't " +
+                    "be late for your excursion date!");
             PendingIntent sender = PendingIntent.getBroadcast(ExcursionDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
@@ -254,6 +222,19 @@ public class ExcursionDetails extends AppCompatActivity {
         }
 
         return super.onOptionsItemSelected(item);
+    }
+
+    public void getVacationDates(int vacationID) {
+        vacationStartDate = "";
+        vacationEndDate = "";
+        List<Vacation> vacations = repository.getmAllVacations();
+        for (Vacation v : vacations){
+            if (v.getVacationID() == vacationID) {
+                vacationStartDate = v.getVacationStartDate();
+                vacationEndDate = v.getVacationEndDate();
+                break;
+            }
+        }
     }
 
 }

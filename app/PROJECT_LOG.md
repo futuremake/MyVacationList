@@ -129,5 +129,48 @@
    functionality was updated to include validation that the 
    Excursion start date is within its vacation time.
    
+### Commit 6:
+1. March 17th, 2026, Tuesday, at 11:00pm
+   The "Spinner" widget was removed from the "ExcursionDetails"
+   Activity, for being unnecessary to the overall app goals.
+
+   The Database version was upgraded from "2" to "3" to start
+   the updated app fresh with a new database.
+
+   The Functionality to add sample vacations to the app in 
+   "VacationList" Activity was commented out. It was only 
+   meant for testing, and was not meant to come with the app.
+   To use it in future testing though, the excursion start
+   dates were made to be within the vacation start and
+   end dates.
+
+   The "MyVacationList" app code was cleansed of unused and
+   unnecessary parts/imports.
+
+   The bug in "ExcursionDetails" Activity keeping excursion
+   start dates from being updated was fixed, by ensuring
+   that the "vacation start and end dates" being used to check
+   the excursion start date were not null.
+
+   The bug in "VacationDetails" Activity and "ExcursionDetails"
+   Activity keeping the vacation and excursion date months from
+   changing was fixed, by changing the date format "mm-dd-yyyy"
+   to "MM-dd-yyyy".
+
+   The "Notify Excursions?" function was removed from the app's
+   "ExcursionDetails" Activity, for being an unnecessary 
+   function to the app's overall goals.
+
+2. March 19th, 2026, Thursday, at 3:00pm:
+   
+   There was a problem with the "ExcursionDetails" activity,
+   discovered while checking the app with the professor. Excursion
+   start dates could be outside the vacation start and end dates,
+   as long as they were within the month of March. That was because
+   the Vacation start and end dates were hardcoded to include the
+   beginning of March and the end of March respectively. That
+   problem was resolved, by using a new method to fetch the
+   vacation start and end dates, and moving the "Repository"
+   initialization to near the top of the "onCreate()" method.
    
    

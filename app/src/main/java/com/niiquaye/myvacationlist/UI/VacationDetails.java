@@ -82,7 +82,7 @@ public class VacationDetails extends AppCompatActivity {
         editEndDate.setText(endDate);
         editDescription.setText(description);
 
-        String myFormat = "mm-dd-yyyy";
+        String myFormat = "MM-dd-yyyy";
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
 
         editStartDate.setOnClickListener(new View.OnClickListener() {
@@ -117,7 +117,6 @@ public class VacationDetails extends AppCompatActivity {
         editEndDate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Date date;
                 // Initialize the date value
                 String info = editEndDate.getText().toString();
                 if (info.equals("")) info = "03-31-2026";
@@ -157,7 +156,6 @@ public class VacationDetails extends AppCompatActivity {
 
         RecyclerView recyclerView = findViewById(R.id.excursionRecyclerView);
         repository = new Repository(getApplication());
-//        List<Excursion> allExcursions = repository.getmAllExcursions();
         final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
         recyclerView.setAdapter(excursionAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -170,14 +168,14 @@ public class VacationDetails extends AppCompatActivity {
     }
 
     public void updateStartDateLabel() {
-        String myFormat = "mm-dd-yyyy"; // The start date format
+        String myFormat = "MM-dd-yyyy"; // The start date format
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
 
         editStartDate.setText(sdf.format(myCalendarStart.getTime()));
     }
 
     public void updateEndDateLabel() {
-        String myFormat = "mm-dd-yyyy"; // The start date format
+        String myFormat = "MM-dd-yyyy"; // The start date format
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
 
         editEndDate.setText(sdf.format(myCalendarEnd.getTime()));
@@ -193,7 +191,6 @@ public class VacationDetails extends AppCompatActivity {
     protected void onResume() {
 
         super.onResume();
-//        List<Excursion> allExcursions = repository.getmAllExcursions();
         RecyclerView recyclerView = findViewById(R.id.excursionRecyclerView);
         final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
         recyclerView.setAdapter(excursionAdapter);
@@ -209,27 +206,29 @@ public class VacationDetails extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.shareVacay) {
-//            Toast.makeText(VacationDetails.this, "Put in Example Vacations.",
-//                    Toast.LENGTH_SHORT).show();
+            String excursionDetails = "\n\n Excursion Details: ";
 
             if (vacationID != -1) {
-//                Vacation shareVacation;
-//
-//                for (Vacation vacay : repository.getmAllVacations()) {
-//                    if (vacay.getVacationID() == vacationID) shareVacation = vacay;
-//                    return true;
-//                }
-
                 Intent sentIntent = new Intent();
                 sentIntent.setAction(Intent.ACTION_SEND);
                 sentIntent.putExtra(Intent.EXTRA_TITLE, editTitle.getText().toString() +
-                        " vacation details:");
+                        " Vacation details: ");
+
+                for (Excursion excur : repository.getmAllExcursions()) {
+                    if (excur.getVacationID() == vacationID) {
+                        excursionDetails += "\n Title: " + excur.getExcursionTitle();
+                        excursionDetails += "\n Start Date: " + excur.getExcursionStartDate() + "\n";
+
+                    }
+                }
+
                 sentIntent.putExtra(Intent.EXTRA_TEXT,
                         " \n Title: " + editTitle.getText().toString() +
                                 " \n Lodging: " + editLodging.getText().toString() +
                                 " \n StartDate: " + editStartDate.getText().toString() +
                                 " \n EndDate: " + editEndDate.getText().toString() +
-                                " \n Description: " + editDescription.getText().toString());
+                                " \n Description: " + editDescription.getText().toString() +
+                                excursionDetails);
                 sentIntent.setType("text/plain");
                 Intent shareIntent = Intent.createChooser(sentIntent, null);
                 startActivity(shareIntent);
@@ -243,10 +242,7 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.saveVacay) {
-//            Toast.makeText(VacationDetails.this, "Saving will be enabled in the " +
-//                            "future.",
-//                    Toast.LENGTH_SHORT).show();
-            // TODO: Make Saving work for different start and end dates
+
             if (myCalendarStart.after(myCalendarEnd)) {
                 Toast.makeText(VacationDetails.this, "Start dates can't come after " +
                         "end dates, unless you have a time machine.", Toast.LENGTH_LONG).show();
@@ -275,9 +271,6 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.deleteVacay) {
-//            Toast.makeText(VacationDetails.this, "Deleting will be enabled in the " +
-//                            "future.",
-//                    Toast.LENGTH_SHORT).show();
 
             for (Vacation vacay : repository.getmAllVacations()) {
                 if (vacay.getVacationID() == vacationID) currentVacation = vacay;
@@ -303,7 +296,7 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.notifyVacay) {
-            // TODO: Make Notifications work for different start and end dates
+
             if (myCalendarStart.after(myCalendarEnd)) {
                 Toast.makeText(VacationDetails.this, "Start dates can't come after " +
                         "end dates, unless you have a time machine.", Toast.LENGTH_LONG).show();
@@ -312,7 +305,7 @@ public class VacationDetails extends AppCompatActivity {
 
             String startDateFromScreen = editStartDate.getText().toString();
             String endDateFromScreen = editEndDate.getText().toString();
-            String myFormat = "mm-dd-yyyy"; // Format for input dates.
+            String myFormat = "MM-dd-yyyy"; // Format for input dates.
 
             SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
             Date myStartDate = null;
@@ -330,9 +323,10 @@ public class VacationDetails extends AppCompatActivity {
             try {
 
                 // Notification for the Start Date
-                Long trigger = myStartDate.getTime();
+                long trigger = myStartDate.getTime();
                 Intent intent = new Intent(VacationDetails.this, MyReceiver.class);
-                intent.putExtra("key", "Let the Vacation begin!");
+                intent.putExtra("key", editTitle.getText().toString() + ": Let the " +
+                        "Vacation begin!");
                 PendingIntent sender = PendingIntent.getBroadcast(VacationDetails.this,
                         ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
                 AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
@@ -341,8 +335,8 @@ public class VacationDetails extends AppCompatActivity {
                 // Notification for the End Date
                 trigger = myEndDate.getTime();
                 intent = new Intent(VacationDetails.this, MyReceiver.class);
-                intent.putExtra("key", "It's the last day of your Vacation. Make it " +
-                        "count!");
+                intent.putExtra("key", editTitle.getText().toString() + ": It's the " +
+                        "last day of your Vacation. Make it count!");
                 sender = PendingIntent.getBroadcast(VacationDetails.this,
                         ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
                 alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);

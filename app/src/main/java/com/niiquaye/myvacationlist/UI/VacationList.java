@@ -5,20 +5,14 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.niiquaye.myvacationlist.R;
 import com.niiquaye.myvacationlist.database.Repository;
-import com.niiquaye.myvacationlist.entities.Excursion;
 import com.niiquaye.myvacationlist.entities.Vacation;
 
 import java.util.List;
@@ -71,44 +65,44 @@ public class VacationList extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.myexample){
-            repository = new Repository(getApplication());
-//            Toast.makeText(VacationList.this, "Put in Example Vacations",
-//                    Toast.LENGTH_SHORT).show();
-            Vacation vacation = new Vacation(0, "California Beaches",
-                    "Hilton Hotels", "04-15-2026",
-                    "04-30-2026", "Let's have a fun beach day!");
-            Excursion excursion = new Excursion(0, "V-E Day",
-                    "04-20-2026", "Celebrate the defeat of " +
-                    "the Nazi's with a good O-Fashioned American barbeque on the beach!",
-                    1);
-            repository.insert(vacation);
-            repository.insert(excursion);
-
-            vacation = new Vacation(0, "DisneyLand",
-                    "DisneyLand Resort", "05-15-2026",
-                    "05-30-2026", "Escape to an (Artificial) " +
-                    "magical land, that's fun for the whole family!");
-            excursion = new Excursion(0, "Disney's 100th year parade",
-                    "04-20-2026", "Boys and girls of all ages, " +
-                    "Celebrate 100 years of Disney with a special parade!", 2);
-            repository.insert(vacation);
-            repository.insert(excursion);
-
-            vacation = new Vacation(0, "Colorado Mountains",
-                    "Holiday Inn", "06-15-2026",
-                    "06-30-2026", "Get to know the great outdoors " +
-                    "by exploring the mountains like in 'The Legend of Zelda: " +
-                    "Breath of the Wild'! (No endorsement intended.)");
-            excursion = new Excursion(0, "The Annual Colorado " +
-                    "Snowboarding Tournament", "06-20-2026",
-                    "You think you're the best surfer on the slopes? Prove it " +
-                            "by grabbing your board and coming to the tournament!", 3);
-            repository.insert(vacation);
-            repository.insert(excursion);
-
-            return true;
-        }
+//        if (item.getItemId() == R.id.myexample){
+//            repository = new Repository(getApplication());
+////            Toast.makeText(VacationList.this, "Put in Example Vacations",
+////                    Toast.LENGTH_SHORT).show();
+//            Vacation vacation = new Vacation(0, "California Beaches",
+//                    "Hilton Hotels", "04-15-2026",
+//                    "04-30-2026", "Let's have a fun beach day!");
+//            Excursion excursion = new Excursion(0, "V-E Day",
+//                    "04-20-2026", "Celebrate the defeat of " +
+//                    "the Nazi's with a good O-Fashioned American barbeque on the beach!",
+//                    1);
+//            repository.insert(vacation);
+//            repository.insert(excursion);
+//
+//            vacation = new Vacation(0, "DisneyLand",
+//                    "DisneyLand Resort", "05-15-2026",
+//                    "05-30-2026", "Escape to an (Artificial) " +
+//                    "magical land, that's fun for the whole family!");
+//            excursion = new Excursion(0, "Disney's 100th year parade",
+//                    "05-20-2026", "Boys and girls of all ages, " +
+//                    "Celebrate 100 years of Disney with a special parade!", 2);
+//            repository.insert(vacation);
+//            repository.insert(excursion);
+//
+//            vacation = new Vacation(0, "Colorado Mountains",
+//                    "Holiday Inn", "06-15-2026",
+//                    "06-30-2026", "Get to know the great outdoors " +
+//                    "by exploring the mountains like in 'The Legend of Zelda: " +
+//                    "Breath of the Wild'! (No endorsement intended.)");
+//            excursion = new Excursion(0, "The Annual Colorado " +
+//                    "Snowboarding Tournament", "06-20-2026",
+//                    "You think you're the best surfer on the slopes? Prove it " +
+//                            "by grabbing your board and coming to the tournament!", 3);
+//            repository.insert(vacation);
+//            repository.insert(excursion);
+//
+//            return true;
+//        }
 
         if (item.getItemId() == android.R.id.home){
             this.finish();

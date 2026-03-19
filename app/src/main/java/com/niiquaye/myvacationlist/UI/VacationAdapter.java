@@ -14,7 +14,6 @@ import com.niiquaye.myvacationlist.R;
 import com.niiquaye.myvacationlist.entities.Vacation;
 
 import java.util.List;
-import java.util.zip.Inflater;
 
 public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.VacationViewHolder> {
 
