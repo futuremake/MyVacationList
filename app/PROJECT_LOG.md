@@ -221,4 +221,12 @@
    excursions had validation included. The validation keeps
    the feature from working if the Excursion hasn't been
    added yet.
-   
+
+### Commit 8:
+1. March 20th, 2026, Friday, at 2:00pm:
+   A new "README" file called "APP_DESCRIPTION.md" was created
+   in the "app" folder to describe the app's name and purpose.
+   It includes directions on how to use the app, and test that
+   it meets standard requirements. It also tells the versions
+   of android that can support the signed APK. A link to the
+   GitLab Repository was included for review and testing.
