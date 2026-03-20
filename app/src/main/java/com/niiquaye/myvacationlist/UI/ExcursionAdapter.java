@@ -77,7 +77,7 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
 
     public int getItemCount() {
 
-        if (mExcursions != null) return mExcursions.size();
+        if (mExcursions != null) { return mExcursions.size(); }
         else return 0;
     }
 }

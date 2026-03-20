@@ -4,19 +4,15 @@
 
     <item android:title="@string/share_vacation"
         android:id="@+id/shareVacay"
-        android:icon="@drawable/outline_arrow_shape_up_stack_2_24"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item android:title="@string/save_vacation"
         android:id="@+id/saveVacay"
-        android:icon="@drawable/outline_edit_square_24"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item android:title="@string/delete_vacation"
         android:id="@+id/deleteVacay"
-        android:icon="@drawable/outline_delete_24"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item android:title="Notify Vacation?"
         android:id="@+id/notifyVacay"
-        android:icon="@drawable/outline_circle_notifications_24"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 
 </menu>

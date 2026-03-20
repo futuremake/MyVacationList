@@ -50,6 +50,9 @@ public class ExcursionDetails extends AppCompatActivity {
     String vacationStartDate;
     String vacationEndDate;
 
+    String myFormat = "MM-dd-yyyy"; // The date format
+    SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -71,16 +74,13 @@ public class ExcursionDetails extends AppCompatActivity {
         excursionStartDate.setText(startDate);
         excursionDescription.setText(description);
 
-        String myFormat = "MM-dd-yyyy"; // The date format
-        SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
-
         excursionStartDate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Date date;
                 // Get value from other screen, but I am going to hard code it right now
                 String info = excursionStartDate.getText().toString();
-                if (info.equals("")) info = "03-01-2026";
+                if (info.equals("")) { info = "03-01-2026"; }
                 try {
                     myCalendarStart.setTime(sdf.parse(info));
                 }
@@ -106,9 +106,6 @@ public class ExcursionDetails extends AppCompatActivity {
     }
 
     private void updateLabelStart() {
-        String myFormat = "MM-dd-yyyy"; // The date format
-        SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
-
         excursionStartDate.setText(sdf.format(myCalendarStart.getTime()));
     }
 
@@ -125,8 +122,6 @@ public class ExcursionDetails extends AppCompatActivity {
 
             Excursion excursion;
 
-            String myFormat = "MM-dd-yyyy";
-            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
             String info = excursionStartDate.getText().toString();
 
 //            if (vacationStartDate == null) vacationStartDate = "03-01-2026";
@@ -152,7 +147,7 @@ public class ExcursionDetails extends AppCompatActivity {
             }
 
             if (excursionID == -1){
-                if (repository.getmAllExcursions().size() == 0) excursionID = 1;
+                if (repository.getmAllExcursions().size() == 0) { excursionID = 1; }
                 else excursionID = repository.getmAllExcursions()
                         .get(repository.getmAllExcursions().size() - 1).getExcursionID() + 1;
                 excursion = new Excursion(excursionID, excursionTitle.getText().toString(),
@@ -174,7 +169,9 @@ public class ExcursionDetails extends AppCompatActivity {
         if (item.getItemId() == R.id.deleteExcur) {
             currentExcursion = null;
             for (Excursion excur : repository.getmAllExcursions()){
-                if (excur.getExcursionID() == excursionID) currentExcursion = excur;
+                if (excur.getExcursionID() == excursionID) {
+                    currentExcursion = excur;
+                    break;}
             }
 
             if (currentExcursion != null) {
@@ -199,13 +196,23 @@ public class ExcursionDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.notifyExcur){
-            // TODO: Make sure excursion notification shows the Excursion title.
-            String dateFromScreen = excursionStartDate.getText().toString();
-            String myFormat = "MM-dd-yyyy"; // The format for the excursion date
-            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+
+            if (excursionID == -1) {
+                Toast.makeText(this, "We can't notify an excursion that doesn't" +
+                        " exist!", Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+            currentExcursion = null;
+            for (Excursion excur : repository.getmAllExcursions()){
+                if (excur.getExcursionID() == excursionID) { currentExcursion = excur; }
+                break;
+            }
+
+            String eStartDate = currentExcursion.getExcursionStartDate();
             Date myDate;
             try {
-                myDate = sdf.parse(dateFromScreen);
+                myDate = sdf.parse(eStartDate);
             } catch (ParseException e) {
                 throw new RuntimeException(e);
             }

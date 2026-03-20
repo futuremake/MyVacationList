@@ -173,4 +173,52 @@
    vacation start and end dates, and moving the "Repository"
    initialization to near the top of the "onCreate()" method.
    
+### Commit 7:
+   There was repeated code in the "ExcursionDetails" and the
+   "VacationDetails" Activities to process and format the 
+   vacation start dates, vacation end dates, and the excursion 
+   start dates. That code was declared and initialized in the 
+   global variables at the top of the classes.
+
+   The "ExcursionAdapter", "ExcursionDetails", and "VacationDetails"
+   Activities had if-statements without closing brackets. The
+   brackets were added to the if-statements.
+
+   There was a problem in "VacationDetails" Activity. When updating vacations,
+   The vacation start and end dates could be changed to any date, ignoring
+   existing excursion dates. That problem was solved by adding
+   a new method to check the excursion times, to see if they were
+   within the new vacation time, and to reject the change if they
+   weren't. 
+
+   In the "VacationDetails" Activity, when sharing vacations,
+   The "subject" field was added to the intent that sends 
+   data to the sharing apps. Now, when choosing "Gmail",
+   the "subject" and "body" fields should automatically
+   fill up in the app. It is possible to share vacation
+   information with at least the "message" and "gmail"
+   apps on a device. Copy and Paste only work to transfer
+   the "text" field of the intent data, and nothing else.
+
+   In "menu_vacation_details" and "menu_excursion_details",
+   the menu items were converted from icons to drop-down
+   menus. This follows the app blueprint, which used dropdown 
+   menus for the "VacationDetails" and "ExcursionDetails" 
+   Activities. Plus, it is simpler to use than the vague icons.
+
+   In "VacationDetails" Activity, in the "Save Vacations" feature,
+   if a vacation has nothing for its title, or its lodging, it
+   is not saved. That validation keeps empty vacations from
+   using up system resources. Especially since they would be
+   difficult to delete.
+
+   In "VacationDetails" Activity, the features for notifying
+   vacations, and sharing vacation details have validation
+   included. The validation keeps the features from working
+   if the vacation hasn't been added yet.
+
+   In "ExcursionDetails" Activity, the feature for notifying
+   excursions had validation included. The validation keeps
+   the feature from working if the Excursion hasn't been
+   added yet.
    

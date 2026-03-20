@@ -4,15 +4,12 @@
 
     <item android:title="@string/save_excursion"
         android:id="@+id/saveExcur"
-        android:icon="@drawable/outline_edit_square_24"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item android:title="@string/delete_excursion"
         android:id="@+id/deleteExcur"
-        android:icon="@drawable/outline_delete_24"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item android:title="@string/notify_excursion"
         android:id="@+id/notifyExcur"
-        android:icon="@drawable/outline_circle_notifications_24"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 
 </menu>
