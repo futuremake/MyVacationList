@@ -230,3 +230,9 @@
    it meets standard requirements. It also tells the versions
    of android that can support the signed APK. A link to the
    GitLab Repository was included for review and testing.
+
+### Commit 9:
+   An APK file called "app-debug.apk" was created for debugging 
+   and testing purposes. An APK file called "app-release.apk" was
+   created for release and evaluation by the bosses, if the 
+   "app-debug.apk" file passed all tests.
